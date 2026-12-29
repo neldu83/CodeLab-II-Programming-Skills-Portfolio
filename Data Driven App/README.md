@@ -1,3 +1,4 @@
+
 # Country Facts
 
 ## Project Overview
@@ -51,7 +52,17 @@ https://restcountries.com/
 
 If no API key is configured, the application automatically starts in Demo Mode.
 
-Demo Mode supports Canada sample data and allows the application to be demonstrated without a personal API key.
+Demo Mode supports five countries using locally stored sample data:
+
+- Canada
+- Portugal
+- United Kingdom (UK)
+- Japan
+- South Korea
+
+Each country includes its flag, capital city, population, geographical region, languages and currency.
+
+Demo Mode allows the application to be demonstrated without an internet connection or a personal API key. Population figures are static sample values rather than live API data.
 
 ## Live Mode
 
@@ -88,7 +99,8 @@ The application retrieves the API key from a Windows environment variable named 
 ## Limitations
 
 - Live Mode requires an internet connection and a valid API key.
-- Demo Mode is limited to Canada sample data.
+- Demo Mode is limited to five countries using locally stored sample data.
+- Demo Mode information is not updated automatically.
 - API availability and usage limits depend on the API provider.
 
 ## Acknowledgements

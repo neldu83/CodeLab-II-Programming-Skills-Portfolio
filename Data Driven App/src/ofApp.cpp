@@ -38,7 +38,7 @@ void ofApp::setup(){
 		} else {
 			apiKey = "rc_live_demo";
 			demoMode = true;
-			statusMessage = "Demo Mode - Canada sample data";
+			statusMessage = "Demo Mode - Canada, Portugal, UK, Japan or South Korea.";
 		}
 	}
 
@@ -194,7 +194,7 @@ void ofApp::draw() {
 
 		// Currency card
 		ofSetColor(45, 60, 80);
-		ofDrawRectRounded(50, 510, 250, 90, 10);
+		ofDrawRectRounded(50, 510, 640, 90, 10);
 
 		ofSetColor(180, 200, 220);
 		subtitleFont.drawString("Currency", 65, 540);
@@ -339,7 +339,59 @@ void ofApp::searchCountry() {
 		statusMessage = "Please enter a country name.";
 		return;
 	}
+	// Demo Mode - local country sample data
+	if (demoMode) {
+		std::string query = ofToLower(searchInput);
 
+		if (query == "canada") {
+			countryName = "Canada";
+			capital = "Ottawa";
+			population = "41,859,936";
+			region = "Americas";
+			language = "English, French";
+			currency = "Canadian dollar";
+			flagUrl = "flags/canada.png";
+		} else if (query == "portugal") {
+			countryName = "Portugal";
+			capital = "Lisbon";
+			population = "10,600,000";
+			region = "Europe";
+			language = "Portuguese";
+			currency = "Euro";
+			flagUrl = "flags/portugal.png";
+		} else if (query == "united kingdom" || query == "uk") {
+			countryName = "United Kingdom";
+			capital = "London";
+			population = "69,000,000";
+			region = "Europe";
+			language = "English";
+			currency = "Pound sterling";
+			flagUrl = "flags/uk.png";
+		} else if (query == "japan") {
+			countryName = "Japan";
+			capital = "Tokyo";
+			population = "124,000,000";
+			region = "Asia";
+			language = "Japanese";
+			currency = "Japanese yen";
+			flagUrl = "flags/japan.png";
+		} else if (query == "south korea") {
+			countryName = "South Korea";
+			capital = "Seoul";
+			population = "51,700,000";
+			region = "Asia";
+			language = "Korean";
+			currency = "South Korean won";
+			flagUrl = "flags/south_korea.png";
+		} else {
+			statusMessage = "Demo Mode: Canada, Portugal, UK, Japan or South Korea.";
+			return;
+		}
+
+		flagLoaded = countryFlag.load(flagUrl);
+		statusMessage = "Demo Mode - Country sample data displayed.";
+		return;
+	}
 	statusMessage = "Searching for " + searchInput + "...";
 
 	// Initialise the HTTP connection
