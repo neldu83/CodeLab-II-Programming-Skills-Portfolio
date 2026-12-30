@@ -43,7 +43,7 @@ https://restcountries.com/
 ## How to Run the Application
 
 1. Install openFrameworks and Visual Studio with C++ development support.
-2. Place the CountryFacts project inside the openFrameworks apps/myApps directory.
+2. Download the GitHub repository as a ZIP file and extract it. Copy the `Data Driven App` folder into the openFrameworks `apps/myApps` directory and rename it to `CountryFacts`. Keep the existing folder structure, including `src` and `bin/data/flags`.
 3. Open CountryFacts.sln in Visual Studio.
 4. Select the Debug and x64 configuration.
 5. Build and run the application.
@@ -64,31 +64,32 @@ Each country includes its flag, capital city, population, geographical region, l
 
 Demo Mode allows the application to be demonstrated without an internet connection or a personal API key. Population figures are static sample values rather than live API data.
 
+
 ## Live Mode
 
-Live Mode allows users to retrieve country information using the REST Countries API.
+Live Mode retrieves country information using the REST Countries API.
 
 To enable Live Mode:
 
-1. Obtain a valid REST Countries API key.
-2. Open Windows PowerShell.
-3. Enter the following command:
+1. Obtain a valid API key from https://restcountries.com/.
+2. Open the CountryFacts `bin` folder in File Explorer.
+3. Type `powershell` into the File Explorer address bar and press Enter.
+4. Enter the following command:
 
 ```powershell
 $env:REST_COUNTRIES_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Enter API key" -AsSecureString)).Password
 ```
 
-4. Enter the API key when prompted.
-5. Navigate to the CountryFacts/bin directory.
-6. Launch the application using:
+5. Enter your API key when prompted.
+6. Launch the application from the same PowerShell window:
 
 ```powershell
 .\CountryFacts_debug.exe
 ```
 
-The application will inherit the API key from the PowerShell session.
+The application inherits the API key from the PowerShell session and automatically starts in Live Mode.
 
-A separate assessment API key has been created for lecturer testing and can be provided privately through an approved secure channel.
+The personal Live Mode API key is not stored in the source code. If no key is configured, the application automatically starts in Demo Mode.
 
 ## Security
 
@@ -102,6 +103,10 @@ The application retrieves the API key from a Windows environment variable named 
 - Demo Mode is limited to five countries using locally stored sample data.
 - Demo Mode information is not updated automatically.
 - API availability and usage limits depend on the API provider.
+- Extra spaces before or after a country name may prevent a successful Demo Mode search.
+- The Clear button currently displays an outdated Canada-only status message in Demo Mode.
+- Windows-specific font paths may affect portability.
+- Synchronous API requests may temporarily affect application responsiveness.
 
 ## Acknowledgements
 
